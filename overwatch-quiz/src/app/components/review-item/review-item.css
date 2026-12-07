@@ -1,0 +1,9 @@
+.review {
+  background: var(--surface);
+  border-left: 4px solid var(--red);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 12px 0;
+}
+.review.right { border-left-color: var(--green); }
+.review p { margin: 4px 0; overflow-wrap: anywhere; }

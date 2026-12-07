@@ -1,0 +1,30 @@
+.progress { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; }
+.bar { height: 100%; background: var(--orange); transition: width 0.3s; }
+.count { color: var(--muted); margin: 8px 0; }
+
+.quiz-image {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  max-height: 280px;
+  object-fit: contain;
+  margin: 16px auto;
+  padding: 8px;
+  background: var(--surface);
+  border-radius: 12px;
+}
+
+.options { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 20px 0; }
+@media (min-width: 600px) {
+  .options { grid-template-columns: 1fr 1fr; }
+}
+
+/* order matters: these three rules have equal specificity, the later one wins */
+.options button:disabled { background: var(--surface-2); color: var(--muted); cursor: default; }
+.options button.correct { background: var(--green); color: #fff; }
+.options button.wrong { background: var(--red); color: #fff; }
+
+.next { width: 100%; }
+@media (min-width: 600px) {
+  .next { width: auto; }
+}

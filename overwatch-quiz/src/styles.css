@@ -1,1 +1,75 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #000;
+  --surface: #16161a;
+  --surface-2: #26262c;
+  --text: #f4f4f5;
+  --muted: #9a9aa5;
+  --orange: #f99e1a;
+  --orange-hover: #ffb347;
+  --green: #2e9e50;
+  --red: #d63b3b;
+  --font-display: 'Oxanium', 'Arial Narrow', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+h1, h2 { line-height: 1.2; }
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(16px, 4vw, 32px);
+  border-bottom: 2px solid var(--orange);
+}
+.brand {
+  color: var(--orange);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+}
+.logo { height: clamp(32px, 8vw, 48px); width: auto; }
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 32px);
+}
+
+button, .btn {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  background: var(--orange);
+  color: #111;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  min-height: 48px; /* comfortable tap target on phones */
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.15s, transform 0.05s;
+}
+
+button:hover:not(:disabled), .btn:hover { background: var(--orange-hover); }
+button:active:not(:disabled), .btn:active { transform: scale(0.98); }
+button:focus-visible, .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+h1, h2, .brand, button, .btn {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+h1, .brand { text-transform: uppercase; }
+button, .btn { font-size: 1.15rem; }

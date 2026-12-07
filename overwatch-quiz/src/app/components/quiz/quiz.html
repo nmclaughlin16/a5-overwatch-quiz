@@ -1,1 +1,28 @@
-<p>quiz works!</p>
+@if (question(); as q) {
+  <div class="progress">
+    <div class="bar" [style.width.%]="((index() + 1) / quizService.questions().length) * 100"></div>
+  </div>
+  <p class="count">Question {{ index() + 1 }} of {{ quizService.questions().length }}</p>
+  <h2>{{ q.prompt }}</h2>
+
+  @if (q.image) {
+    <img [src]="q.image" alt="Quiz image" class="quiz-image" />
+  }
+
+  <div class="options">
+    @for (option of q.options; track option) {
+      <button
+        (click)="choose(option)"
+        [disabled]="selected() !== null"
+        [class.correct]="selected() !== null && option === q.correct"
+        [class.wrong]="option === selected() && option !== q.correct"
+      >
+        {{ option }}
+      </button>
+    }
+  </div>
+
+  @if (selected() !== null) {
+    <button class="next" (click)="next()">{{ isLast() ? 'See results' : 'Next' }}</button>
+  }
+}

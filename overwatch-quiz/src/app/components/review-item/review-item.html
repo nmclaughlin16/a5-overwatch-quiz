@@ -1,0 +1,7 @@
+<div class="review" [class.right]="picked() === correct()">
+  <strong>{{ prompt() }}</strong>
+  <p>Correct answer: {{ correct() }}</p>
+  @if (picked() !== correct()) {
+    <p>You chose: {{ picked() }}</p>
+  }
+</div>

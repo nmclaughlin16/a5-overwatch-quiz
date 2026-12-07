@@ -1,6 +1,11 @@
-<h1>Overwatch</h1>
-<ul>
-    @for (hero of heroes(); track hero.key) {
-        <li>{{ hero.name }}</li>
-    }
-</ul>
+<section class="hero">
+  <h1>Play the Overwatch Quiz!</h1>
+  @if (error()) {
+    <p>Couldn't load hero data. Refresh to try again.</p>
+  } @else if (loading()) {
+    <p>Loading heroes...</p>
+  } @else {
+    <p>There are 10 questions, with four options each.</p>
+    <button (click)="start()">Start Quiz</button>
+  }
+</section>

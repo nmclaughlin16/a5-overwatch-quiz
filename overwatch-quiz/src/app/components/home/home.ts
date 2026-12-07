@@ -1,5 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { Hero } from '../../services/hero';
+import { Router } from '@angular/router';
+import { Hero, HeroDetail } from '../../services/hero';
+import { QuizService } from '../../services/quiz'
 
 @Component({
   imports: [],
@@ -10,12 +12,27 @@ import { Hero } from '../../services/hero';
 
 export class Home {
   private heroService = inject(Hero);
-  heroes = signal<any[]>([]);
+  private quizService = inject(QuizService);
+  private router = inject(Router);
+
+  private heroes: HeroDetail[] = [];
+  loading = signal(true);
+  error = signal(false);
 
   constructor() { 
-    this.heroService.getHeroes().subscribe((data) => {
-      console.log(data);
-      this.heroes.set(data);
+    this.heroService.loadAllDetails().subscribe({
+      next: (h) => {
+        this.heroes = h;
+        this.loading.set(false);
+      },
+      error: () => {
+        this.error.set(true);
+        this.loading.set(false);
+      },
     });
+  }
+ start() {
+    this.quizService.start(this.heroes);
+    this.router.navigate(['/quiz']);
   }
 }

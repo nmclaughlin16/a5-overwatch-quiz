@@ -1,1 +1,12 @@
-<p>results works!</p>
+<h1>Results</h1>
+<p class="score">{{ quizService.score() }} / {{ quizService.questions().length }}</p>
+
+@for (q of quizService.questions(); track $index) {
+  <app-review-item
+    [prompt]="q.prompt"
+    [correct]="q.correct"
+    [picked]="quizService.picks()[$index]"
+  />
+}
+
+<a routerLink="/" class="btn">Play again</a>
